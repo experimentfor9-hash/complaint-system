@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>शिकायत प्रबंधन प्रणाली</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+    .container { background-color: white; max-width: 400px; margin: 0 auto; padding: 20px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); }
+    h2 { text-align: center; color: #333; margin-bottom: 20px; }
+    label { font-weight: bold; color: #555; font-size: 14px; }
+    input[type="text"], textarea { width: 100%; padding: 10px; margin: 8px 0 20px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 14px; }
+    button { width: 100%; background-color: #007BFF; color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+    button:active { background-color: #0056b3; }
+    #successMessage { display: none; text-align: center; color: green; padding: 20px 0; }
+    .reload-btn { background-color: #28a745; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>शिकायत दर्ज करें</h2>
+
+    <div id="successMessage">
+      <h3>✅ धन्यवाद!</h3>
+      <p>आपकी शिकायत सफलतापूर्वक दर्ज कर ली गई है।</p>
+      <button class="reload-btn" onclick="location.reload()">नई शिकायत दर्ज करें</button>
+    </div>
+
+    <form id="complaintForm">
+      <label for="name">आपका नाम:</label>
+      <input type="text" id="name" name="Name" placeholder="अपना पूरा नाम लिखें" required>
+
+      <label for="trade">ट्रेड / विभाग (Trade/Dept):</label>
+      <input type="text" id="trade" name="Trade" placeholder="जैसे- Electrician या Fitter" required>
+
+      <label for="complaint">शिकायत का विवरण:</label>
+      <textarea id="complaint" name="Complaint_Details" rows="5" placeholder="अपनी शिकायत यहाँ विस्तार से लिखें..." required></textarea>
+
+      <button type="submit" id="submitBtn">शिकायत जमा करें</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('complaintForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); 
+      
+      submitBtn.innerText = "कृपया प्रतीक्षा करें...";
+      submitBtn.disabled = true;
+
+      const formData = new FormData(form);
+
+      // ईमेल यहाँ अपडेट कर दिया गया है
+      fetch("https://formsubmit.co/ajax/Digitaldost659@gmail.com", {
+          method: "POST",
+          body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+          form.style.display = 'none'; 
+          successMessage.style.display = 'block'; 
+      })
+      .catch(error => {
+          console.log(error);
+          submitBtn.innerText = "शिकायत जमा करें";
+          submitBtn.disabled = false;
+          alert("कुछ गड़बड़ हो गई, कृपया फिर से कोशिश करें!");
+      });
+    });
+  </script>
+</body>
+</html>
